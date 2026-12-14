@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+  <title id="title">dashaun-group: a Spring Cloud insurance platform built to be upgraded live</title>
+  <desc id="desc">Eight Spring Boot microservices on Java 8, Spring Boot 2.7.0 and Spring Cloud 2021.0.3, upgraded live on stage with Spring Application Advisor.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#132a1c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9ca3af"/>
+      <stop offset="1" stop-color="#6db33f"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="16" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="72" y="104" fill="#6db33f" font-size="20" font-weight="600" letter-spacing="3">SPRING APPLICATION ADVISOR DEMO PLATFORM</text>
+    <text x="72" y="172" fill="#f9fafb" font-size="64" font-weight="700">dashaun-group</text>
+    <text x="72" y="220" fill="#d1d5db" font-size="26">Eight Spring Boot microservices for a fictional insurance company,</text>
+    <text x="72" y="256" fill="#d1d5db" font-size="26">frozen on a legacy stack and upgraded live, in front of an audience.</text>
+
+    <!-- from -->
+    <rect x="72" y="296" width="490" height="56" rx="10" fill="#1f2937" stroke="#374151"/>
+    <text x="96" y="331" fill="#e5e7eb" font-size="20" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Java 8 · Boot 2.7.0 · Cloud 2021.0.3</text>
+
+    <!-- arrow -->
+    <rect x="582" y="321" width="90" height="6" rx="3" fill="url(#accent)"/>
+    <path d="M670 310 L694 324 L670 338 Z" fill="#6db33f"/>
+
+    <!-- to -->
+    <rect x="712" y="296" width="400" height="56" rx="10" fill="#14361f" stroke="#6db33f"/>
+    <text x="736" y="331" fill="#ecfdf5" font-size="20" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Current Java · Current Spring</text>
+  </g>
+
+  <!-- service mesh motif -->
+  <g stroke="#6db33f" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <line x1="1130" y1="150" x2="1060" y2="90"/>
+    <line x1="1130" y1="150" x2="1200" y2="90"/>
+    <line x1="1130" y1="150" x2="1040" y2="170"/>
+    <line x1="1130" y1="150" x2="1220" y2="170"/>
+    <line x1="1130" y1="150" x2="1090" y2="235"/>
+    <line x1="1130" y1="150" x2="1170" y2="235"/>
+  </g>
+  <g fill="#0b1220" stroke="#6db33f" stroke-width="3">
+    <circle cx="1130" cy="150" r="22" fill="#6db33f"/>
+    <circle cx="1060" cy="90" r="12"/>
+    <circle cx="1200" cy="90" r="12"/>
+    <circle cx="1040" cy="170" r="12"/>
+    <circle cx="1220" cy="170" r="12"/>
+    <circle cx="1090" cy="235" r="12"/>
+    <circle cx="1170" cy="235" r="12"/>
+  </g>
+  <text x="1214" y="376" fill="#6b7280" font-size="16" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">dashaun.com</text>
+</svg>
