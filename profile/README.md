@@ -10,7 +10,7 @@
   <img alt="Spring Cloud 2021.0.3" src="https://img.shields.io/badge/Spring%20Cloud-2021.0.3-6db33f?logo=spring&logoColor=white">
   <img alt="Cloud Foundry" src="https://img.shields.io/badge/Runs%20on-Cloud%20Foundry-0c9ed5?logo=cloudfoundry&logoColor=white">
   <a href="https://enterprise.spring.io/spring-application-advisor"><img alt="Upgraded with Spring Application Advisor" src="https://img.shields.io/badge/Upgraded%20with-Spring%20Application%20Advisor-1f2937?logo=spring&logoColor=6db33f"></a>
-  <a href="https://dashaun-group.github.io"><img alt="Landing page" src="https://img.shields.io/badge/Visit-DaShaun%20Group%20Insurance-6db33f"></a>
+  <a href="https://dashaun.group"><img alt="Landing page" src="https://img.shields.io/badge/Visit-DaShaun%20Group%20Insurance-6db33f"></a>
   <a href="https://dashaun.com"><img alt="dashaun.com" src="https://img.shields.io/badge/dashaun.com-blog%20%26%20talks-111827"></a>
 </p>
 
@@ -20,7 +20,7 @@
 
 The platform is small enough to explain in five minutes and realistic enough to be worth upgrading: a Spring Cloud Gateway, a Netflix Eureka registry, and six domain services that register, get discovered, and get routed to by name. A live dashboard on the gateway shows the Spring Boot version, Java version, and startup time of every service, so when a service is upgraded and redeployed, the audience watches the change happen.
 
-The fictional insurer has its own front door at **[dashaun-group.github.io](https://dashaun-group.github.io)**: a map of the services, a year in the life of a sample member, and a System Status button that appears whenever the platform is running.
+The fictional insurer has its own front door at **[dashaun.group](https://dashaun.group)**: a map of the services, a year in the life of a sample member, and a System Status button that appears whenever the platform is running.
 
 ## Contents
 
