@@ -18,7 +18,7 @@
 
 **dashaun-group** is a working Spring Cloud microservices platform for a fictional insurance company. Every application is pinned to **Java 8, Spring Boot 2.7.0, and Spring Cloud 2021.0.3**, a stack that is well past the end of open source support and that most enterprise portfolios still run somewhere. It is the source project for my [Spring Application Advisor](https://enterprise.spring.io/spring-application-advisor) upgrade demos at customer sessions, conferences, and workshops.
 
-The platform is small enough to explain in five minutes and realistic enough to be worth upgrading: a Spring Cloud Gateway, a Netflix Eureka registry, and six domain services that register, get discovered, and get routed to by name. A live dashboard on the gateway shows the Spring Boot version, Java version, and startup time of every service, so when a service is upgraded and redeployed, the audience watches the change happen.
+The platform is small enough to explain in five minutes and realistic enough to be worth upgrading: a Spring Cloud Gateway, a Netflix Eureka registry, and six domain services that register, get discovered, and get routed to by name. A live dashboard on the gateway shows the Spring Boot version, Java version, startup time, and memory use of the gateway and every service, so when a service is upgraded and redeployed, the audience watches the change happen.
 
 The fictional insurer has its own front door at **[dashaun.group](https://dashaun.group)**: a map of the services, a year in the life of a sample member, and a System Status button that appears whenever the platform is running.
 
@@ -157,7 +157,7 @@ flowchart TB
     apply["advisor upgrade-plan apply<br/>OpenRewrite recipes change<br/>the pom, Java version, and source"]
     verify["Build, test, and scan"]
     push["cf push"]
-    dash["Gateway dashboard shows the new<br/>Spring Boot version, Java version,<br/>and a fresh startup time"]
+    dash["Gateway dashboard shows the new<br/>Spring Boot version, Java version,<br/>startup time, and memory use"]
 
     base --> copy --> bc --> plan --> apply --> verify --> push --> dash
     dash -.->|"next step of the plan"| plan
