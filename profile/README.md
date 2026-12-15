@@ -44,7 +44,7 @@ The fictional insurer has its own front door at **[dashaun.group](https://dashau
 | **Framework** | Spring Boot 2.7.0, Spring Cloud 2021.0.3 |
 | **Edge** | Spring Cloud Gateway (reactive, WebFlux) with load-balanced `lb://` routes |
 | **Discovery** | Spring Cloud Netflix Eureka server and clients |
-| **Observability** | Spring Boot Actuator `/actuator/health` and a custom `/actuator/info` |
+| **Observability** | Spring Boot Actuator `/actuator/health`, custom `/actuator/info`, and `/actuator/metrics` on the internal domain services |
 | **Build** | Maven wrapper, one repository per application |
 | **Platform** | Cloud Foundry: one public route for the gateway, `apps.internal` routes for the rest |
 | **Supply chain** | CodeQL, OpenSSF Scorecard, Snyk, and a security policy in every repository |
@@ -113,7 +113,7 @@ sequenceDiagram
     G-->>U: 200 JSON
 ```
 
-The dashboard at `GET /` uses the same path in a loop: for each service listed in `gateway.services`, the gateway calls `lb://<service>/actuator/info` through a load-balanced `WebClient` and renders the results in a table that refreshes every 10 seconds.
+The dashboard at `GET /` uses the same path in a loop: for each service listed in `gateway.services`, the gateway calls `lb://<service>/actuator/info` along with `/actuator/metrics/application.ready.time` and `/actuator/metrics/jvm.memory.used` through a load-balanced `WebClient`, adds a row for itself read in-process from `InfoEndpoint` and `MeterRegistry`, and renders the results in a table that refreshes every 10 seconds.
 
 ## The business story
 
@@ -172,10 +172,10 @@ flowchart TB
 
 What the audience sees:
 
-1. **Before.** The dashboard at the gateway lists six services, all `UP`, all on Spring Boot 2.7.0 and Java 1.8.
+1. **Before.** The dashboard at the gateway lists the gateway and six domain services, all `UP`, all on Spring Boot 2.7.0 and Java 1.8, alongside their baseline startup times and JVM memory use.
 2. **The plan.** Advisor reads the build and produces an ordered plan across Spring Boot, Spring Cloud, and the Java baseline, including the jumps that require source changes.
 3. **The change.** Advisor applies the plan as code changes that a developer can review in a pull request.
-4. **After.** Each service is redeployed. Within 10 seconds the dashboard shows the new Spring Boot and Java versions and a fresh "started at" time, while the gateway keeps routing traffic.
+4. **After.** Each service is redeployed. Within 10 seconds the dashboard shows the new Spring Boot and Java versions, updated startup time and memory use, and a fresh "started at" time, while the gateway keeps routing traffic.
 
 Because there are eight separate repositories, the demo also shows the portfolio view: the same plan repeated across many applications, which is where automated upgrades save the most time.
 
@@ -192,7 +192,9 @@ Because there are eight separate repositories, the demo also shows the portfolio
 | [payment-service](https://github.com/dashaun-group/payment-service) | Premium billing and payments | internal | `/api/payments/next`, `/api/payments/history` |
 | [claims-service](https://github.com/dashaun-group/claims-service) | Claims intake and tracking | internal | `/api/claims`, `/api/claims/{id}` |
 
-Every application also exposes `/actuator/health` and `/actuator/info`. The `info` endpoint reports the running Spring Boot version, the Java version, vendor, and VM, the wall-clock start time, and the uptime, which is everything the dashboard needs.
+Every application exposes `/actuator/health` and `/actuator/info`, and the six internal domain services also expose `/actuator/metrics`. The `info` endpoint reports the running Spring Boot version, Java version, vendor, VM, wall-clock start time, and uptime, while `metrics` supplies `application.ready.time` and `jvm.memory.used` (heap plus non-heap) for the dashboard. The gateway reads its own info and metrics in-process so `/actuator/metrics` stays off the public route.
+
+The public landing page lives in [dashaun-group.github.io](https://github.com/dashaun-group/dashaun-group.github.io) and is served at [dashaun.group](https://dashaun.group).
 
 ## Run it locally
 
