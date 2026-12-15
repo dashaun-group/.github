@@ -219,7 +219,7 @@ Then open the dashboard at <http://localhost:8080>, the registry at <http://loca
 
 ## Deploy it to Cloud Foundry
 
-Each repository has a `manifest.yml` that uses the Java buildpack with a JRE 8, a 1G memory limit (2G for eureka-server), and an HTTP health check on `/actuator/health`. Build and push each application, then allow the container-to-container traffic the platform needs:
+Each repository has a `manifest.yml` that uses the Java buildpack with a JRE 8, a 1G memory limit (2G for eureka-server and api-gateway), and an HTTP health check on `/actuator/health`. Build and push each application, then allow the container-to-container traffic the platform needs:
 
 ```bash
 ./mvnw package && cf push                # in each repository, eureka-server first
